@@ -1,0 +1,6 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {initial,samples,financialWarnings,makeOrder,makeEvent,associate,readiness,validate,clone} from '../src/data.js';
+test('dos OP, un evento, dos clientes y 12 líneas',()=>{const d=initial();assert.equal(d.events.length,1);assert.equal(d.orders.length,2);assert.equal(d.events[0].clients.length,2);assert.equal(samples.reduce((n,s)=>n+s.items.length,0),12);assert.equal(samples.reduce((n,s)=>n+s.total,0),84989800)});
+test('subtotales e impuestos declarados conciliados',()=>{for(const s of samples)assert.deepEqual(financialWarnings(s),[])});
+test('OP independiente y asociación de cliente',()=>{const o=makeOrder(samples[0]);assert.equal(o.eventId,null);const e=makeEvent({name:'Test'});associate(o,e);associate(o,e);assert.equal(o.eventId,e.id);assert.deepEqual(e.clients,[o.client])});
+test('bloqueo impide considerar evento listo',()=>{const d=initial();assert.deepEqual(readiness(d.events[0],d.messages),{ready:3,total:6,pct:50,label:'Bloqueado'})});
+test('variación comercial genera advertencia sin corregir importes',()=>{const s=clone(samples[0]);s.items[2].quantity+=10;assert.equal(financialWarnings(s).length,2);assert.equal(s.total,56215600);assert.equal(validate(s),true);s.items[2].quantity=-1;assert.equal(validate(s),false)});

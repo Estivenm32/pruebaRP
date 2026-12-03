@@ -1,0 +1,44 @@
+
+> radiopolis-event-manager@0.1.0 test
+> node --test tests/*.test.mjs
+
+TAP version 13
+# Subtest: dos OP, un evento, dos clientes y 12 líneas
+ok 1 - dos OP, un evento, dos clientes y 12 líneas
+  ---
+  duration_ms: 3.82432
+  type: 'test'
+  ...
+# Subtest: subtotales e impuestos declarados conciliados
+ok 2 - subtotales e impuestos declarados conciliados
+  ---
+  duration_ms: 0.54732
+  type: 'test'
+  ...
+# Subtest: OP independiente y asociación de cliente
+ok 3 - OP independiente y asociación de cliente
+  ---
+  duration_ms: 0.263625
+  type: 'test'
+  ...
+# Subtest: bloqueo impide considerar evento listo
+ok 4 - bloqueo impide considerar evento listo
+  ---
+  duration_ms: 0.404616
+  type: 'test'
+  ...
+# Subtest: variación comercial genera advertencia sin corregir importes
+ok 5 - variación comercial genera advertencia sin corregir importes
+  ---
+  duration_ms: 0.221301
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 61.399713
